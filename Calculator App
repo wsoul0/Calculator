@@ -1,0 +1,88 @@
+def add(x, y):
+   total = round(float(x) + float(y), 4)
+   print("the sum of", x, "and", y, "is", total)
+   return f"{x} + {y} = {total}"
+
+
+def subtract(x, y):
+   total = round(float(x) - float(y), 4)
+   print("the difference of", x, "and", y, "is", total)
+   return f"{x} - {y} = {total}"
+
+
+def multiply(x, y):
+   total = round(float(x) * float(y), 4)
+   print("the product of", x, "and", y, "is", total)
+   return f"{x} * {y} = {total}"
+
+
+def divide(x, y):
+   if y != 0:
+       total = round(float(x) / float(y), 4)
+       print("the quotient of", x, "and", y, "is", total)
+       return f"{x} / {y} = {total}"
+   else:
+       print('yo u cant divide by 0')
+       return "DIV ERROR"
+
+
+def exponent(x, y):
+   total = round(float(x) ** float(y), 4)
+   print(x, "raised to the power of", y, "equals", total)
+   return f"{x} ** {y} = {total}"
+
+
+print("welcome to calc app")
+
+
+history = []
+running = True
+
+
+while running:
+   #i used try and except to stop potential errors from occurring if i mistyped a letter or something and if i had a value error, it would print the num error and continue the while loop
+   try:
+       num1 = float(input("Enter the first number: "))
+       num2 = float(input("Enter the second number: "))
+   except ValueError:
+       print("Invalid number input.")
+       history.append("NUM ERROR")
+       continue
+
+
+   op = input("What operation would you like to use? (addition / subtraction / multiplication / division / exponent OR a/s/m/d/e): ").lower()
+
+
+   if op in ["addition", "a"]:
+       result = add(num1, num2)
+   elif op in ["subtraction", "s"]:
+       result = subtract(num1, num2)
+   elif op in ["multiplication", "m"]:
+       result = multiply(num1, num2)
+   elif op in ["division", "d"]:
+       result = divide(num1, num2)
+   elif op in ["exponent", "e"]:
+       result = exponent(num1, num2)
+   else:
+       print("Invalid operation")
+       result = "OPP ERROR"
+   #to accept the multiple inputs the user could use, I made a list of the possible operations and checked if the user inputted any of those in the op variable,
+   # else it would've printed the opp error
+  
+   history.append(result)
+
+
+   again = input("Would you like to continue the program? (y/n): ")
+
+
+   if again.lower() != "y":
+       running = False
+
+
+print("\n-- Calculation Summary --")
+for item in history:
+   print(item)
+
+
+print("\nThank you for using The Python Calculator App. Goodbye.")
+
